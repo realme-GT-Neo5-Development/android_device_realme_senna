@@ -49,7 +49,7 @@ PRODUCT_COPY_FILES += $(foreach f,$(REGIONAL_PROP_FILES), \
 
 # Sensors
 PRODUCT_PACKAGES += \
-    sensors.oplus
+    sensors.udfps
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
