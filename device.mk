@@ -57,6 +57,7 @@ $(call soong_config_set,qtipower,tap_to_wake_node,/proc/touchpanel/double_tap_en
 # Charger firmware configuration
 CHARGER_CONFIG_FILES := $(wildcard \
     $(LOCAL_PATH)/configs/charger/*.txt \
+    $(LOCAL_PATH)/configs/charger/*.csv \
     $(LOCAL_PATH)/configs/charger/*/*.txt)
 
 CHARGER_OVERRIDE_FILES := $(wildcard \
