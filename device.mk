@@ -59,8 +59,14 @@ CHARGER_CONFIG_FILES := $(wildcard \
     $(LOCAL_PATH)/configs/charger/*.txt \
     $(LOCAL_PATH)/configs/charger/*/*.txt)
 
+CHARGER_OVERRIDE_FILES := $(wildcard \
+    $(LOCAL_PATH)/configs/charger/override/*/*/*.txt)
+
 PRODUCT_COPY_FILES += $(foreach f,$(CHARGER_CONFIG_FILES), \
     $(f):$(TARGET_COPY_OUT_ODM)/firmware/fastchg/$(patsubst $(LOCAL_PATH)/configs/charger/%,%,$(f)))
+
+PRODUCT_COPY_FILES += $(foreach f,$(CHARGER_OVERRIDE_FILES), \
+    $(f):$(TARGET_COPY_OUT_ODM)/firmware/$(patsubst $(LOCAL_PATH)/configs/charger/%,%,$(f)))
 
 # Regional properties
 REGIONAL_PROP_FILES := $(wildcard $(LOCAL_PATH)/properties/*/*.prop)
